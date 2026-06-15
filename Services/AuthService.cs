@@ -1,38 +1,29 @@
-﻿using MySql.Data.MySqlClient;
-using Microsoft.Extensions.Configuration;
+﻿using WebApplication3.Data;
 
 namespace WebApplication3.Services
 {
     public class AuthService
     {
-        private readonly string _connectionString;
+        private readonly ConexionContext _context;
 
-        public AuthService(IConfiguration configuration)
+
+        public AuthService(ConexionContext context)
         {
-            _connectionString =
-                configuration.GetConnectionString("MySqlConnection");
+            _context = context;
         }
+
 
         public bool ValidarUsuario(string usuario, string password)
         {
-            using var conn = new MySqlConnection(_connectionString);
 
-            conn.Open();
+            var existe = _context.Usuarios
+                .FirstOrDefault(x =>
+                    x.usuario == usuario &&
+                    x.password == password
+                );
 
-            string sql =
-                @"SELECT COUNT(*)
-                  FROM tbl_usuarios
-                  WHERE usr=@usr
-                  AND pwd=@pwd";
 
-            using var cmd = new MySqlCommand(sql, conn);
-
-            cmd.Parameters.AddWithValue("@usr", usuario);
-            cmd.Parameters.AddWithValue("@pwd", password);
-
-            int total = Convert.ToInt32(cmd.ExecuteScalar());
-
-            return total > 0;
+            return existe != null;
         }
     }
 }

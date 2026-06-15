@@ -26,7 +26,7 @@ namespace WebApplication3.Controllers
 
             bool valido =
                 _authService.ValidarUsuario(
-                    model.Email,
+                    model.Usuario,
                     model.Password);
 
             if (valido)

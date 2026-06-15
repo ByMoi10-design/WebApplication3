@@ -5,9 +5,7 @@ namespace WebApplication3.Models
     public class LoginViewModel
     {
         [Required]
-        [EmailAddress]
-        public string Email { get; set; }
-        
+        public string Usuario { get; set; }
         [Required]
         public string Password { get; set; }
     }
