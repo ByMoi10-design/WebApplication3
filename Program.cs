@@ -4,6 +4,7 @@ using WebApplication3.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
+
 builder.Services.AddDbContext<ConexionContext>(options =>
     options.UseMySQL(
         builder.Configuration.GetConnectionString("MySqlConnection")
@@ -11,9 +12,10 @@ builder.Services.AddDbContext<ConexionContext>(options =>
 );
 
 
-
 builder.Services.AddControllersWithViews();
+
 builder.Services.AddScoped<AuthService>();
+
 builder.Services.AddSession();
 
 
@@ -38,11 +40,14 @@ app.UseSession();
 app.UseAuthorization();
 
 
-// Ruta inicial al Login
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Login}/{action=Index}/{id?}"
 );
+
+
+// ACTIVAR API
+app.MapControllers();
 
 
 app.Run();
